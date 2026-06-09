@@ -1,4 +1,0 @@
-{"hookEvent":"SessionEnd","ccVersion":"2.1.128","sessionId":"1a8d82b8-5338-4735-b136-f85421572346","timestamp":"2026-05-14T01:09:50.360Z","context":{"reason":"other"}}
-{"hookEvent":"SessionEnd","ccVersion":"2.1.128","sessionId":"d25dda2b-0f9f-4310-9027-5d4d078d9178","timestamp":"2026-05-14T01:26:12.075Z","context":{"reason":"other"}}
-{"hookEvent":"SessionEnd","ccVersion":"2.1.128","sessionId":"ab6f80d9-f7e5-4714-a505-90671edd2767","timestamp":"2026-05-14T01:28:49.351Z","context":{"reason":"other"}}
-{"hookEvent":"Stop","ccVersion":"2.1.161","sessionId":"89bea06c-6b9a-44b7-ac1e-b277989d4521","timestamp":"2026-06-08T23:59:38.838Z","context":{"agent":"main","skill":null}}
