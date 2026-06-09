@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Employee Dashboard | 직원 관리 대시보드</title>
+    <link rel="stylesheet" href="index.css">
+    <!-- Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons: Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Charts: Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <i data-lucide="layout-dashboard"></i>
+            </div>
+            <h1>HR Suite</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active">
+                <i data-lucide="home"></i>
+                <span>대시보드</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i data-lucide="users"></i>
+                <span>직원 관리</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i data-lucide="git-branch"></i>
+                <span>조직 관리</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i data-lucide="briefcase"></i>
+                <span>채용 관리</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i data-lucide="clock"></i>
+                <span>근태 관리</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i data-lucide="credit-card"></i>
+                <span>급여 관리</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i data-lucide="bar-chart-3"></i>
+                <span>성과 관리</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i data-lucide="graduation-cap"></i>
+                <span>교육 관리</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i data-lucide="file-text"></i>
+                <span>보고서</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i data-lucide="settings"></i>
+                <span>설정</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="status-widget">
+                <div class="status-header">
+                    <div class="status-dot"></div>
+                    <span>시스템 상태</span>
+                </div>
+                <div class="status-text">정상 작동 중</div>
+            </div>
+            <div class="copyright">
+                © 2024 HR Suite
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-wrapper">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="search-container">
+                <i data-lucide="search" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; color: #94a3b8;"></i>
+                <input type="text" placeholder="직원, 부서, 직책 검색...">
+                <span class="search-hint">Ctrl + K</span>
+            </div>
+            <div class="user-controls">
+                <div class="control-icons">
+                    <div class="icon-wrapper">
+                        <i data-lucide="bell" style="width: 20px;"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="icon-wrapper">
+                        <i data-lucide="help-circle" style="width: 20px;"></i>
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <img src="https://i.pravatar.cc/150?u=admin" alt="User" class="user-avatar">
+                    <div class="user-info">
+                        <span class="user-name">김지원</span>
+                        <span class="user-role">HR 매니저</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="content">
+            <div class="content-header">
+                <div class="header-title">
+                    <h2>전체 요약</h2>
+                    <p>2024년 5월 20일 기준</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline">
+                        <i data-lucide="download" style="width: 16px;"></i>
+                        데이터 내보내기
+                    </button>
+                    <button class="btn btn-primary">
+                        <i data-lucide="plus" style="width: 16px;"></i>
+                        직원 추가
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Row -->
+            <div class="kpi-row">
+                <div class="kpi-card">
+                    <div class="kpi-icon blue">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-label">총 직원 수</span>
+                        <span class="kpi-value">200</span>
+                        <span class="kpi-sub">전체 직원</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon green">
+                        <i data-lucide="user-check"></i>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-label">재직 중</span>
+                        <span class="kpi-value">184</span>
+                        <span class="kpi-sub">92.0%</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon orange">
+                        <i data-lucide="clock"></i>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-label">휴직 중</span>
+                        <span class="kpi-value">9</span>
+                        <span class="kpi-sub">4.5%</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon purple">
+                        <i data-lucide="briefcase"></i>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-label">채용 중인 포지션</span>
+                        <span class="kpi-value">7</span>
+                        <span class="kpi-sub">열린 포지션</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon red">
+                        <i data-lucide="trending-up"></i>
+                    </div>
+                    <div class="kpi-data">
+                        <span class="kpi-label">이직률</span>
+                        <span class="kpi-value">3.2%</span>
+                        <span class="kpi-sub">최근 12개월</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="dashboard-grid">
+                <!-- Left: Employee Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">직원 목록</h3>
+                        <div class="card-actions">
+                            <select class="filter-select">
+                                <option>전체 부서</option>
+                                <option>인사팀</option>
+                                <option>개발팀</option>
+                            </select>
+                            <input type="text" placeholder="직원 검색..." class="filter-search">
+                            <button class="btn btn-outline" style="padding: 0 10px; height: 36px;">
+                                <i data-lucide="filter" style="width: 16px;"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>이름</th>
+                                    <th>부서</th>
+                                    <th>직책</th>
+                                    <th>상태</th>
+                                    <th>입사일</th>
+                                    <th>작업</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <img src="https://i.pravatar.cc/150?u=1" alt="" class="emp-avatar">
+                                            <span>김지현</span>
+                                        </div>
+                                    </td>
+                                    <td>인사팀</td>
+                                    <td>HR 매니저</td>
+                                    <td><span class="status-badge active">재직 중</span></td>
+                                    <td>2021-03-15</td>
+                                    <td>
+                                        <div class="action-btns">
+                                            <i data-lucide="eye" style="width: 16px;"></i>
+                                            <i data-lucide="edit-2" style="width: 16px;"></i>
+                                            <i data-lucide="more-vertical" style="width: 16px;"></i>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <img src="https://i.pravatar.cc/150?u=2" alt="" class="emp-avatar">
+                                            <span>박민수</span>
+                                        </div>
+                                    </td>
+                                    <td>개발팀</td>
+                                    <td>시니어 개발자</td>
+                                    <td><span class="status-badge active">재직 중</span></td>
+                                    <td>2019-07-01</td>
+                                    <td>
+                                        <div class="action-btns">
+                                            <i data-lucide="eye" style="width: 16px;"></i>
+                                            <i data-lucide="edit-2" style="width: 16px;"></i>
+                                            <i data-lucide="more-vertical" style="width: 16px;"></i>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <img src="https://i.pravatar.cc/150?u=3" alt="" class="emp-avatar">
+                                            <span>이서연</span>
+                                        </div>
+                                    </td>
+                                    <td>마케팅팀</td>
+                                    <td>마케팅 매니저</td>
+                                    <td><span class="status-badge active">재직 중</span></td>
+                                    <td>2020-11-23</td>
+                                    <td>
+                                        <div class="action-btns">
+                                            <i data-lucide="eye" style="width: 16px;"></i>
+                                            <i data-lucide="edit-2" style="width: 16px;"></i>
+                                            <i data-lucide="more-vertical" style="width: 16px;"></i>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <img src="https://i.pravatar.cc/150?u=4" alt="" class="emp-avatar">
+                                            <span>최준호</span>
+                                        </div>
+                                    </td>
+                                    <td>영업팀</td>
+                                    <td>영업 매니저</td>
+                                    <td><span class="status-badge active">재직 중</span></td>
+                                    <td>2018-04-10</td>
+                                    <td>
+                                        <div class="action-btns">
+                                            <i data-lucide="eye" style="width: 16px;"></i>
+                                            <i data-lucide="edit-2" style="width: 16px;"></i>
+                                            <i data-lucide="more-vertical" style="width: 16px;"></i>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <img src="https://i.pravatar.cc/150?u=5" alt="" class="emp-avatar">
+                                            <span>정윤아</span>
+                                        </div>
+                                    </td>
+                                    <td>디자인팀</td>
+                                    <td>UI/UX 디자이너</td>
+                                    <td><span class="status-badge active">재직 중</span></td>
+                                    <td>2022-01-17</td>
+                                    <td>
+                                        <div class="action-btns">
+                                            <i data-lucide="eye" style="width: 16px;"></i>
+                                            <i data-lucide="edit-2" style="width: 16px;"></i>
+                                            <i data-lucide="more-vertical" style="width: 16px;"></i>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="employee-cell">
+                                            <img src="https://i.pravatar.cc/150?u=6" alt="" class="emp-avatar">
+                                            <span>황동욱</span>
+                                        </div>
+                                    </td>
+                                    <td>재무팀</td>
+                                    <td>재무 분석가</td>
+                                    <td><span class="status-badge leave">휴직 중</span></td>
+                                    <td>2020-02-03</td>
+                                    <td>
+                                        <div class="action-btns">
+                                            <i data-lucide="eye" style="width: 16px;"></i>
+                                            <i data-lucide="edit-2" style="width: 16px;"></i>
+                                            <i data-lucide="more-vertical" style="width: 16px;"></i>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <span class="pagination-info">1-8 / 200</span>
+                        <div class="pagination-controls">
+                            <button class="page-btn"><i data-lucide="chevron-left" style="width: 16px;"></i></button>
+                            <button class="page-btn active">1</button>
+                            <button class="page-btn">2</button>
+                            <button class="page-btn">3</button>
+                            <button class="page-btn">...</button>
+                            <button class="page-btn">25</button>
+                            <button class="page-btn"><i data-lucide="chevron-right" style="width: 16px;"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Widgets & Charts -->
+                <div class="right-column" style="display: flex; flex-direction: column; gap: 24px;">
+                    <!-- Upcoming Evaluations -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">다가오는 평가</h3>
+                            <a href="#" class="view-all">전체 보기</a>
+                        </div>
+                        <div class="widget-list">
+                            <div class="widget-item">
+                                <img src="https://i.pravatar.cc/150?u=10" class="emp-avatar" alt="">
+                                <div class="widget-item-info">
+                                    <div class="widget-item-name">이서연</div>
+                                    <div class="widget-item-sub">마케팅팀 매니저 • 2024-05-25</div>
+                                </div>
+                                <span class="d-day">D-5</span>
+                            </div>
+                            <div class="widget-item">
+                                <img src="https://i.pravatar.cc/150?u=11" class="emp-avatar" alt="">
+                                <div class="widget-item-info">
+                                    <div class="widget-item-name">박민수</div>
+                                    <div class="widget-item-sub">개발팀 시니어 • 2024-05-28</div>
+                                </div>
+                                <span class="d-day">D-8</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leave Status -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">휴가 신청 현황</h3>
+                            <a href="#" class="view-all">전체 보기</a>
+                        </div>
+                        <div class="widget-list">
+                            <div class="widget-item">
+                                <img src="https://i.pravatar.cc/150?u=12" class="emp-avatar" alt="">
+                                <div class="widget-item-info">
+                                    <div class="widget-item-name">강민지</div>
+                                    <div class="widget-item-sub">인사팀 • 2024.05.21 ~ 05.23</div>
+                                </div>
+                                <span class="status-label pending">대기 중</span>
+                            </div>
+                            <div class="widget-item">
+                                <img src="https://i.pravatar.cc/150?u=13" class="emp-avatar" alt="">
+                                <div class="widget-item-info">
+                                    <div class="widget-item-name">정윤아</div>
+                                    <div class="widget-item-sub">디자인팀 • 2024.05.24 ~ 05.24</div>
+                                </div>
+                                <span class="status-label pending">대기 중</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Department Distribution (Chart) -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">부서별 직원 분포</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="deptChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Attendance (Chart) -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">출근 현황 (최근 30일)</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="attendanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Dept Distribution Chart
+        const deptCtx = document.getElementById('deptChart').getContext('2d');
+        new Chart(deptCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['개발팀', '영업팀', '인사팀', '마케팅팀', '디자인팀', '기타'],
+                datasets: [{
+                    data: [45, 38, 28, 26, 22, 41],
+                    backgroundColor: [
+                        '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ef4444', '#94a3b8'
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            boxWidth: 12,
+                            padding: 15,
+                            font: { size: 11, weight: '500' }
+                        }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+
+        // Attendance Status Chart
+        const attCtx = document.getElementById('attendanceChart').getContext('2d');
+        new Chart(attCtx, {
+            type: 'line',
+            data: {
+                labels: ['04/21', '04/28', '05/05', '05/12', '05/19'],
+                datasets: [{
+                    label: '출근율(%)',
+                    data: [92, 94, 91, 95, 93],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#fff',
+                    pointBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 80,
+                        max: 100,
+                        ticks: { font: { size: 10 } },
+                        grid: { color: '#f1f5f9' }
+                    },
+                    x: {
+                        ticks: { font: { size: 10 } },
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

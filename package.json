@@ -1,0 +1,18 @@
+{
+  "name": "employee-data-manager",
+  "version": "1.0.0",
+  "description": "Employee data cleaner and personal email sender.",
+  "main": "send_emails.js",
+  "scripts": {
+    "clean": "node doc/clean_employees.js",
+    "analyze": "node doc/analyze.js",
+    "send-mail": "node send_emails.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "nodemailer": "^6.9.13"
+  }
+}
